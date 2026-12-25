@@ -1,0 +1,183 @@
+/* 三个演示共用的极简元件：分段切换、输入框、开关、日志、判定行 */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.segBtn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.segBtn:hover {
+  color: var(--ink);
+}
+
+.segBtnActive {
+  background: var(--card);
+  color: var(--accent, var(--ink));
+  font-weight: 650;
+  box-shadow: var(--shadow-1);
+}
+
+.label {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  font-size: 14.5px;
+  color: var(--ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent, var(--creational));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #4f46e5) 14%, transparent);
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--ink-3);
+}
+
+.chipActive {
+  border-color: var(--accent, var(--ink));
+  color: var(--accent, var(--ink));
+  background: var(--accent-soft, var(--paper));
+  font-weight: 650;
+}
+
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.logRow {
+  display: flex;
+  gap: 12px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+  animation: logIn 0.25s ease;
+}
+
+.logRow:last-child {
+  border-bottom: none;
+}
+
+.logTag {
+  color: var(--accent, var(--ink-3));
+  font-weight: 600;
+  flex: none;
+}
+
+@keyframes logIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.monoBox {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fcfbf9;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-2);
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+.panelLabel {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-3);
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.judge {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13.5px;
+}
+
+.judgeIcon {
+  font-weight: 700;
+  width: 16px;
+  flex: none;
+  text-align: center;
+}
+
+.judgeOk {
+  color: var(--structural);
+}
+
+.judgeBad {
+  color: #b3261e;
+}
+
+.judgeText {
+  color: var(--ink-2);
+}
+
+.judgeOkText {
+  color: var(--ink);
+}

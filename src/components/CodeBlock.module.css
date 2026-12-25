@@ -1,0 +1,65 @@
+.code {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fcfbf9;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgb(31 28 23 / 0.02);
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  padding: 1px 7px;
+  border-radius: 5px;
+}
+
+.caption {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.kw {
+  color: #6d28d9;
+}
+
+.type {
+  color: #0e7490;
+}
+
+.str {
+  color: #15803d;
+}
+
+.num {
+  color: #b45309;
+}
+
+.fn {
+  color: #1d4ed8;
+}
+
+.com {
+  color: #98938a;
+  font-style: italic;
+}
