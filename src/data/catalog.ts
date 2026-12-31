@@ -42,6 +42,3 @@ export const CATEGORIES = [
   { key: 'structural', nameZh: '结构型', nameEn: 'Structural', blurb: '对象怎么拼起来——用组合与包装搭出更大的结构。' },
   { key: 'behavioral', nameZh: '行为型', nameEn: 'Behavioral', blurb: '对象怎么协作——把「怎么做事」从调用方拆出来。' },
 ] as const;
-
-/** 「前端专属」栏目占位（v0.1 不做内容） */
-export const FRONTEND_TOPICS = ['发布订阅', '中间件', '状态机', '函数组合'];

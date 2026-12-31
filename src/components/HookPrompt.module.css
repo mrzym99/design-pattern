@@ -1,0 +1,64 @@
+.box {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent, #4f46e5) 7%, #ffffff), #ffffff 70%);
+  padding: 16px 20px 18px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent, var(--ink-2));
+  margin-bottom: 8px;
+}
+
+.question {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--ink);
+  max-width: 46em;
+}
+
+.toggle {
+  appearance: none;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent, var(--ink-2));
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 1px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--ink);
+}
+
+.hint {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  max-width: 46em;
+  animation: hintIn 0.2s ease;
+}
+
+@keyframes hintIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

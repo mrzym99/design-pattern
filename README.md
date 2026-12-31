@@ -1,17 +1,33 @@
-# Design Patterns Atlas · 前端设计模式交互式图鉴
+# Design Patterns Atlas · 设计模式 7 课入门
 
-覆盖 GoF 23 个设计模式的交互式图鉴：中文讲解、前端视角、每个模式一个真正能动手玩的演示。
+一个能真正教会你的设计模式交互式教程：按顺序学 7 节最常用的设计模式课，
+每节课都是同一套学习闭环——
 
-**当前版本 v0.1（骨架阶段）**：统一的模式页面模板 + 数据驱动的模式注册表已就绪，
-已实装 3 个代表模式 —— 创建型「单例」、结构型「适配器」、行为型「策略」，
-其余 20 个模式显示为「即将上线」。
+**先想一个问题 → 看生活类比 → 读它解决什么问题 → 看结构图 → 亲手玩交互演示 → 读最小代码 → 学完自测**
+
+自测题全部答对，这节课才记为「已学完」；学习进度保存在当前浏览器（localStorage）。
+首页附一张 GoF 23 个模式的全表，方便按分类查阅。
+
+## 课程路线
+
+| 课 | 模式 | 分类 | 一句话 |
+| --- | --- | --- | --- |
+| 1 | 策略模式 Strategy | 行为型 | 把会变的一族做法抽成可替换的策略 |
+| 2 | 工厂方法 Factory Method | 创建型 | 调用方只认产品接口，创建交给工厂 |
+| 3 | 单例模式 Singleton | 创建型 | 全局只要一份，并想清楚何时不该用 |
+| 4 | 适配器模式 Adapter | 结构型 | 包一层翻译，让对不上的接口合作 |
+| 5 | 装饰器模式 Decorator | 结构型 | 不改原对象，一层层叠加职责 |
+| 6 | 观察者模式 Observer | 行为型 | 一对多通知，发布者不认识订阅者 |
+| 7 | 责任链模式 Chain of Responsibility | 行为型 | 处理器串成链，直到有人处理 |
+
+路线顺序登记在 `src/data/course.ts`；其余 16 个 GoF 模式在首页全表里标为「待上线」。
 
 ## 技术栈
 
 - React 19 + Vite 7 + TypeScript（strict，全量禁用 `any`）
 - react-router（HashRouter，纯静态托管友好）
 - 原生 CSS / CSS Modules，无 UI 库；代码高亮为内置的极简着色器
-- 核心演示逻辑配有少量 vitest 单测
+- 核心演示逻辑配有 vitest 单测
 
 ## 本地运行
 
@@ -69,48 +85,50 @@ jobs:
 ```
 src/
 ├── main.tsx / App.tsx        # 入口与路由（/ 与 /:category/:patternId）
-├── types.ts                  # PatternMeta / DiagramData 等共享类型
-├── registry.ts               # import.meta.glob 自动收集已实现模式
-├── data/catalog.ts           # 23 个模式的目录登记表 + 分类信息
-├── lib/highlight.ts          # 极简 TS 代码着色器
+├── types.ts                  # PatternMeta / QuizQuestion 等共享类型
+├── registry.ts               # import.meta.glob 自动收集已上线模式
+├── data/
+│   ├── catalog.ts            # 23 个模式的目录登记表 + 分类信息
+│   └── course.ts             # 学习路线：上哪几课、按什么顺序、每课目标
+├── lib/
+│   ├── highlight.ts          # 极简 TS 代码着色器
+│   └── progress.ts           # 学习进度（localStorage + useProgress）
 ├── styles/                   # 全局样式 + 演示共用元件样式
-├── components/               # CodeBlock（代码块）、StructureDiagram（结构图）
+├── components/
+│   ├── CodeBlock.tsx         # 代码块
+│   ├── StructureDiagram.tsx  # 结构图
+│   ├── HookPrompt.tsx        # 开课前「先想一想」
+│   └── Quiz.tsx              # 学完自测（答对全部题目即完课）
 ├── pages/
-│   ├── HomePage.tsx          # 首页：三大分类 + 前端专属占位
-│   └── PatternPage.tsx       # 统一模式页面模板
+│   ├── HomePage.tsx          # 首页：学习路线、进度、GoF 全表附录
+│   └── PatternPage.tsx       # 统一课程页模板
 └── patterns/
     └── <分类>/<模式id>/       # 每个模式一个自包含目录
-        ├── meta.ts           # 元数据（定义、类比、结构图、生态、相关模式…）
+        ├── meta.ts           # 元数据（定义、类比、结构图、自测题…）
         ├── core.ts           # 演示的核心逻辑（纯函数/类，可单测）
-        ├── core.test.ts      # （可选）核心逻辑单测
+        ├── core.test.ts      # 核心逻辑单测
         ├── demo.tsx          # 交互演示组件
         ├── demo.module.css   # 演示私有样式
         └── example.ts        # 示例代码字符串（最小实现 + 前端真实例子）
 ```
 
-## 如何新增一个模式
+## 如何新增一课
 
-模板已统一，新增模式 = **建一个目录 + 在目录表登记一行**，页面、路由、首页卡片全部自动出现：
+1. 建目录 `src/patterns/<分类>/<模式id>/`（分类为 `creational` / `structural` / `behavioral`，
+   id 与 `src/data/catalog.ts` 里登记的 23 个 id 对齐），放齐：
+   - `meta.ts`：导出 `patternMeta: PatternMeta`，包含：
+     - 基础信息：`id`、中英文名、`tagline`
+     - 教学字段（必填）：`hook`（课前问题 + 提示）、`takeaway`（带走一句话）、
+       `quiz`（至少 2 道选择题：题干、选项、正确下标、解析）
+     - 讲解内容：`analogy`、`problem`、`useWhen` / `avoidWhen`、
+       `diagram`（`nodes` / `layers` / `edges` 纯数据，组件自动布局并支持 hover 查看职责）、
+       `frontendExample`、`ecosystem`、`related`
+   - `core.ts` + `core.test.ts`：把演示的核心逻辑做成纯函数/类并写单测
+   - `demo.tsx`：默认导出演示组件。**只保留一个核心交互**，不加多余配置面板
+   - `example.ts`：导出 `patternExample`（`minimal` 最小 TS 实现 + `frontend` 前端真实例子）
+2. 在 `src/data/course.ts` 的 `COURSE` 里按想要的顺序加一行（`id` / `category` / `goal`）。
+   加完后首页课程列表、进度统计、上一课 / 下一课导航自动生效。
+3. `npm run test`、`npm run dev` 查看，`npm run build` 通过后即可提交。
 
-1. 建目录 `src/patterns/<分类>/<模式id>/`（分类为 `creational` / `structural` / `behavioral`），
-   放三件套：
-   - `meta.ts`：导出 `patternMeta: PatternMeta`（id、中英文名、一句话定义、生活类比、
-     适用/不适用、结构图角色与连线、前端例子说明、生态对应、相关模式）。
-     结构图为纯数据：`nodes`（角色 + 职责说明）、`layers`（自上而下分层）、
-     `edges`（连线与标签），组件自动布局，hover / 键盘聚焦显示职责。
-   - `demo.tsx`：默认导出演示组件。**只保留一个核心交互**（切换 / 输入 / 单步），
-     不做配置面板、不加多余按钮；核心逻辑放 `core.ts` 以便单测。
-   - `example.ts`：导出 `patternExample: PatternExample`（`minimal` 最小 TS 实现 +
-     `frontend` 前端真实例子，均为代码字符串）。
-2. 在 `src/data/catalog.ts` 里确认该模式的 `id` 已登记（23 个模式已全部预先登记，
-   id 对上即自动从「即将上线」变为「可动手玩」）；新列表项需与目录 id 一致。
-3. `npm run dev` 查看，`npm run build` 通过后即可提交。
-
-> 约定：`meta.ts` / `demo.tsx` / `example.ts` 三件套缺一不可——
-> 注册表会在启动时校验并直接报错。
-
-## 路线图
-
-- **v0.1（当前）**：骨架 + 单例 / 适配器 / 策略三个代表模式。
-- **v0.2**：补齐前端高频 6 个 —— 策略 ✅ / 观察者 / 装饰器 / 适配器 ✅ / 工厂方法 / 责任链。
-- **v1.0**：补齐 GoF 23 个 + 「前端专属」栏目（发布订阅、中间件、状态机、函数组合）。
+> 约定：`meta.ts` / `demo.tsx` / `example.ts` 三件套缺一不可——注册表会在启动时校验并直接报错。
+> 不在 `COURSE` 里的模式仍可通过 `/分类/id` 访问，但不会出现在学习路线里。

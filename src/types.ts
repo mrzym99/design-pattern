@@ -46,6 +46,24 @@ export interface RelatedPattern {
   note: string;
 }
 
+/** 开课前的「先想一想」：不判分，只为调动已有经验 */
+export interface HookPrompt {
+  question: string;
+  /** 展开后给出的思路提示（不直接给答案） */
+  hint: string;
+}
+
+/** 学完自测的选择题 */
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  /** 正确选项下标（从 0 开始） */
+  answer: number;
+  /** 作答后展示的解析 */
+  explanation: string;
+}
+
 export interface PatternMeta {
   /** 全站唯一英文小写 id，与目录 id 一致，如 'singleton' */
   id: string;
@@ -54,6 +72,8 @@ export interface PatternMeta {
   category: Category;
   /** 一句话定义 */
   tagline: string;
+  /** 开课前「先想一想」 */
+  hook: HookPrompt;
   /** 生活类比 */
   analogy: {
     scene: string;
@@ -78,6 +98,10 @@ export interface PatternMeta {
     browser: string;
   };
   related: RelatedPattern[];
+  /** 学完带走的一句话 */
+  takeaway: string;
+  /** 学完自测（至少 2 题）；全部答对即记为学完本课 */
+  quiz: QuizQuestion[];
 }
 
 /** 每个模式的示例代码（由 example.ts 提供） */

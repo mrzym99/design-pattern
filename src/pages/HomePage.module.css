@@ -89,6 +89,256 @@
   max-width: 46em;
 }
 
+.heroAction {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f7f6f3;
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  box-shadow: var(--shadow-2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.cta::after {
+  content: '→';
+  font-weight: 400;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  background: #000;
+}
+
+.nextName {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.barRow {
+  margin-top: 22px;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--creational), var(--structural) 55%, var(--behavioral));
+  transition: width 0.3s ease;
+}
+
+.barText {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.resetBtn {
+  appearance: none;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 12px;
+  color: var(--ink-3);
+  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.resetBtn:hover {
+  color: #b3261e;
+  border-color: currentColor;
+}
+
+/* ---- 学习路线 ---- */
+.course {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lesson {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+a.lesson:hover {
+  transform: translateY(-2px);
+  border-color: var(--card-accent, var(--line-strong));
+  box-shadow: var(--shadow-2);
+}
+
+a.lesson:hover .nameZh {
+  color: var(--card-accent, var(--ink));
+}
+
+.lessonNext {
+  border-color: var(--card-accent, var(--line-strong));
+  box-shadow:
+    0 0 0 3px var(--card-accent-soft, transparent),
+    var(--shadow-1);
+}
+
+.lessonDisabled {
+  opacity: 0.6;
+}
+
+.lessonNum {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--card-accent-soft, var(--paper));
+  color: var(--card-accent, var(--ink-2));
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.lessonDone .lessonNum {
+  background: var(--structural);
+  color: #ffffff;
+}
+
+.lessonMain {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lessonHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.lessonCat {
+  font-size: 11px;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 7px;
+  line-height: 1.6;
+}
+
+.lessonGoal {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.lessonState {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 3px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  justify-self: end;
+}
+
+.state_done {
+  color: var(--structural);
+  background: var(--structural-soft);
+}
+
+.state_next {
+  color: #f7f6f3;
+  background: var(--ink);
+}
+
+.state_todo {
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+}
+
+/* ---- 附：23 模式全表 ---- */
+.atlas {
+  margin-top: 52px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.atlasSummary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 0;
+}
+
+.atlasSummary::-webkit-details-marker {
+  display: none;
+}
+
+.atlasTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.atlasArrow {
+  display: inline-block;
+  color: var(--ink-3);
+  transition: transform 0.15s ease;
+}
+
+.atlas[open] .atlasArrow {
+  transform: rotate(90deg);
+}
+
+.atlasHint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.atlasBody {
+  padding-top: 8px;
+}
+
 /* ---- 分类区 ---- */
 .section {
   margin-top: 44px;
@@ -205,22 +455,6 @@
   flex: none;
 }
 
-/* ---- 前端专属 ---- */
-.topicRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.topic {
-  border: 1px dashed var(--line-strong);
-  background: var(--misc-soft);
-  color: var(--ink-2);
-  border-radius: 999px;
-  padding: 7px 18px;
-  font-size: 13.5px;
-}
-
 /* ---- 页脚 ---- */
 .footer {
   margin-top: 72px;
@@ -241,5 +475,16 @@
 
   .grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .lesson {
+    grid-template-columns: 38px 1fr;
+    gap: 10px 12px;
+    padding: 13px 14px;
+  }
+
+  .lessonState {
+    grid-column: 2;
+    justify-self: start;
   }
 }

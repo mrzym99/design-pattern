@@ -1,0 +1,124 @@
+.stage {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.subjectCard,
+.listCard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-1);
+}
+
+.subjectCard {
+  border-top: 3px solid var(--accent, var(--behavioral));
+}
+
+.listCard {
+  border-top: 3px solid var(--line-strong);
+}
+
+.cardLabel {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.4px;
+  color: var(--ink-3);
+}
+
+.product {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stockLine {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.stockLine strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent, var(--behavioral));
+  font-variant-numeric: tabular-nums;
+  margin-right: 2px;
+}
+
+.arrow {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent, var(--behavioral));
+  white-space: nowrap;
+}
+
+.subList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.subList li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.subList li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, var(--behavioral));
+}
+
+.empty {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.mutedText {
+  color: var(--ink-3);
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.note code {
+  font-size: 11.5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+@media (max-width: 620px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .arrow {
+    justify-self: center;
+  }
+}

@@ -35,9 +35,29 @@
   color: var(--accent, var(--ink));
 }
 
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doneBadge {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--structural);
+  background: var(--structural-soft);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
 /* ---- 头部 ---- */
 .head {
   padding: 22px 0 6px;
+}
+
+.hookBox {
+  margin-top: 24px;
 }
 
 .kicker {
@@ -205,8 +225,8 @@
 .diagramBox {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--card);
-  padding: 22px 20px 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent, #4f46e5) 4.5%, #ffffff), #ffffff 150px);
+  padding: 14px 16px 16px;
 }
 
 /* 演示区 */
@@ -292,21 +312,99 @@
   color: var(--ink-2);
 }
 
-/* 页脚 */
-.footNav {
-  margin-top: 64px;
-  display: flex;
-  justify-content: center;
+/* 学完带走一句话 */
+.takeaway {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent, var(--ink-3));
+  border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent, #4f46e5) 6%, #ffffff), #ffffff 65%);
+  padding: 18px 20px;
+  display: grid;
+  gap: 6px;
 }
 
-.footNav a {
-  font-size: 13.5px;
+.takeawayLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent, var(--ink-2));
+}
+
+.takeawayText {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--ink);
+  max-width: 44em;
+}
+
+/* 自测 */
+.quizHint {
+  margin: -6px 0 14px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* 课程导航 */
+.lessonNav {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.navCard {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 14px 18px;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.navCard:hover {
+  border-color: var(--accent, var(--ink-3));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-1);
+}
+
+.navNext {
+  text-align: right;
+}
+
+.navDir {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ink-3);
+}
+
+.navTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.navCard:hover .navTitle {
+  color: var(--accent, var(--ink));
+}
+
+.footBack {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.footBack a {
+  font-size: 13px;
   color: var(--ink-2);
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 2px;
 }
 
-.footNav a:hover {
+.footBack a:hover {
   color: var(--accent, var(--ink));
   border-color: var(--accent, var(--ink-3));
 }
@@ -326,5 +424,18 @@
   .relatedRow {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  .lessonNav {
+    grid-template-columns: 1fr;
+  }
+
+  .navNext {
+    text-align: left;
+  }
+
+  .topRight {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }

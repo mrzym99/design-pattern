@@ -7,6 +7,12 @@ export const patternMeta: PatternMeta = {
   category: 'creational',
   tagline: '保证一个类全程只有一个实例，并给所有人同一个入口去拿它。',
 
+  hook: {
+    question:
+      '页面上到处都能弹 Toast。如果每个调用处都自己 new 一个管理器，会发生什么？如果想让整个应用只用一个管理器，你会怎么保证别人拿不到第二个？',
+    hint: '把构造函数藏起来（private），只留一个静态入口 getInstance()：第一次调用时创建并存起来，之后每次调用都返回那一份。前端还有个更省事的答案：ES Module 顶层导出的一个对象，天然就是全站唯一。',
+  },
+
   analogy: {
     scene: '公司前台',
     body: '全公司只有一个前台。行政部、外部门、来访客人，谁找人都要经过同一个前台——你不会希望每来一位访客就凭空多出一位新前台：既浪费人力，访客登记信息还会对不上。',
@@ -70,6 +76,51 @@ export const patternMeta: PatternMeta = {
     {
       name: '工厂方法',
       note: 'getInstance() 本质就是一个只造一件产品的工厂方法。',
+    },
+  ],
+
+  takeaway:
+    '用「私有构造 + 唯一入口」把创建收进类自己手里；不过 ES Module 本身就是单例，一个模块级 const 往往更简单——别为了模式而模式。',
+
+  quiz: [
+    {
+      id: 'singleton-q1',
+      question: '单例模式保证的是什么？',
+      options: [
+        '一个类只能被继承一次',
+        '所有对象共享同一份代码',
+        '一个类在运行时只有一个实例，并提供一个全局访问点',
+        '创建对象的开销降到最低',
+      ],
+      answer: 2,
+      explanation:
+        '单例约束两件事：实例数量唯一，并且访问方式统一（通过同一个入口拿到它）。',
+    },
+    {
+      id: 'singleton-q2',
+      question: '前端项目里，哪种写法既有「单例」的效果又最简单？',
+      options: [
+        '每个组件里各自 new ToastHost()',
+        '把 ToastHost 写成函数，每次调用都创建并返回一个新对象',
+        '把 Toast 的 CSS 样式写进全局样式表',
+        '在模块顶层 export const toast = new ToastHost()，各处 import 使用',
+      ],
+      answer: 3,
+      explanation:
+        'ES Module 只会执行一次，所以 import 到的地方拿到的都是同一个对象。前端大多数「单例」需求，模块级导出就够了。',
+    },
+    {
+      id: 'singleton-q3',
+      question: '下面哪种情况「不该」用单例？',
+      options: [
+        '全局唯一的弹窗 / Toast 管理器',
+        '只是想省一次 new，模块作用域里的常量就能满足',
+        '一份整个应用共享的只读配置',
+        '需要严格控制实例数量的连接池',
+      ],
+      answer: 1,
+      explanation:
+        '单例会引入全局可变状态，让数据流难追踪、测试难隔离；只是省一次创建，模块级变量更简单。',
     },
   ],
 };

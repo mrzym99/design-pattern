@@ -1,7 +1,11 @@
 import { Link, useParams } from 'react-router';
 import type { CSSProperties } from 'react';
 import CodeBlock from '../components/CodeBlock';
+import HookPrompt from '../components/HookPrompt';
+import Quiz from '../components/Quiz';
 import StructureDiagram from '../components/StructureDiagram';
+import { COURSE, courseNeighbors, lessonIndex } from '../data/course';
+import { useProgress } from '../lib/progress';
 import { getPattern } from '../registry';
 import styles from './PatternPage.module.css';
 
@@ -13,16 +17,17 @@ const CATEGORY_STYLE: Record<string, { color: string; soft: string; nameZh: stri
 
 export default function PatternPage() {
   const { patternId } = useParams();
+  const progress = useProgress();
   const record = patternId ? getPattern(patternId) : undefined;
 
   if (!record) {
     return (
       <div className={styles.page}>
         <div className={styles.missing}>
-          <p>这个模式还没实装。</p>
+          <p>这个模式还没有上线成课程。</p>
           <p style={{ marginTop: 8 }}>
             <Link to="/" className={styles.back}>
-              ← 返回图鉴
+              ← 回到学习路线
             </Link>
           </p>
         </div>
@@ -34,15 +39,29 @@ export default function PatternPage() {
   const cat = CATEGORY_STYLE[meta.category];
   const accentStyle = { '--accent': cat.color, '--accent-soft': cat.soft } as CSSProperties;
 
+  const index = lessonIndex(meta.id);
+  const { prev, next } = courseNeighbors(meta.id);
+  const done = progress.completed.includes(meta.id);
+  const prevMeta = prev ? getPattern(prev.id)?.meta : undefined;
+  const nextMeta = next ? getPattern(next.id)?.meta : undefined;
+
+  const kicker =
+    index >= 0
+      ? `第 ${index + 1} 课 / 共 ${COURSE.length} 课 · ${cat.nameZh}`
+      : `${cat.nameZh} · ${meta.nameEn}`;
+
   return (
     <div className={styles.page} style={accentStyle}>
       <header className={styles.topbar}>
         <Link to="/" className={styles.back}>
-          ← 返回图鉴
+          ← 学习路线
         </Link>
-        <span className={styles.kicker}>
-          <span className={styles.kickerDot} aria-hidden="true" />
-          {cat.nameZh}
+        <span className={styles.topRight}>
+          <span className={styles.kicker}>
+            <span className={styles.kickerDot} aria-hidden="true" />
+            {kicker}
+          </span>
+          {done ? <span className={styles.doneBadge}>✓ 已学完</span> : null}
         </span>
       </header>
 
@@ -54,6 +73,10 @@ export default function PatternPage() {
           </h1>
           <p className={styles.tagline}>{meta.tagline}</p>
         </header>
+
+        <div className={styles.hookBox}>
+          <HookPrompt hook={meta.hook} />
+        </div>
 
         <section className={styles.section} aria-labelledby="s-analogy">
           <h2 className={styles.sectionTitle} id="s-analogy">
@@ -157,11 +180,53 @@ export default function PatternPage() {
             ))}
           </div>
         </section>
+
+        <section className={styles.section} aria-labelledby="s-takeaway">
+          <h2 className={styles.sectionTitle} id="s-takeaway">
+            学完带走一句话
+          </h2>
+          <div className={styles.takeaway}>
+            <p className={styles.takeawayLabel}>把这一课装进口袋</p>
+            <p className={styles.takeawayText}>{meta.takeaway}</p>
+          </div>
+        </section>
+
+        <section className={styles.section} aria-labelledby="s-quiz">
+          <h2 className={styles.sectionTitle} id="s-quiz">
+            学完自测
+          </h2>
+          <p className={styles.quizHint}>
+            选出正确答案才能锁定；全部答对，这一课就记为「已学完」。
+          </p>
+          <Quiz key={meta.id} lessonId={meta.id} questions={meta.quiz} />
+        </section>
       </article>
 
-      <nav className={styles.footNav} aria-label="返回">
-        <Link to="/">← 回到全部 23 个模式</Link>
+      <nav className={styles.lessonNav} aria-label="课程导航">
+        {prev && prevMeta ? (
+          <Link to={`/${prev.category}/${prev.id}`} className={`${styles.navCard} ${styles.navPrev}`}>
+            <span className={styles.navDir}>← 上一课</span>
+            <span className={styles.navTitle}>{prevMeta.nameZh}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && nextMeta ? (
+          <Link to={`/${next.category}/${next.id}`} className={`${styles.navCard} ${styles.navNext}`}>
+            <span className={styles.navDir}>下一课 →</span>
+            <span className={styles.navTitle}>{nextMeta.nameZh}</span>
+          </Link>
+        ) : (
+          <Link to="/" className={`${styles.navCard} ${styles.navNext}`}>
+            <span className={styles.navDir}>这是最后一课</span>
+            <span className={styles.navTitle}>回到学习路线看总进度</span>
+          </Link>
+        )}
       </nav>
+
+      <p className={styles.footBack}>
+        <Link to="/">← 回到学习路线</Link>
+      </p>
     </div>
   );
 }

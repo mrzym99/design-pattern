@@ -1,38 +1,120 @@
+.root {
+  position: relative;
+  margin: 0 auto;
+}
+
+/* 点阵画布：给结构图一点「图纸」的质感，也让白色节点浮起来 */
+.canvas {
+  border-radius: 12px;
+  background-color: #fbfaf8;
+  background-image: radial-gradient(circle, rgb(31 28 23 / 0.09) 1px, transparent 1.3px);
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 0 1px rgb(31 28 23 / 0.05);
+}
+
 .diagram {
   display: block;
-  margin: 0 auto;
-  max-width: 100%;
+  width: 100%;
   height: auto;
 }
 
-.caption {
+.hint {
   margin-top: 10px;
-  font-size: 12.5px;
+  text-align: center;
+  font-size: 12px;
   color: var(--ink-3);
-  min-height: 22px;
-  padding: 0 4px;
+  letter-spacing: 0.2px;
 }
 
-.caption strong {
-  color: var(--accent, var(--ink));
-  font-weight: 600;
+.slideHint {
+  display: none;
 }
 
+/* 窄屏不把图缩成蚂蚁字：保持原始大小，在画布内左右滑动查看 */
+@media (max-width: 640px) {
+  .canvas {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .diagram {
+    width: auto;
+    max-width: none;
+  }
+
+  .slideHint {
+    display: inline;
+  }
+}
+
+/* ---- 节点 ---- */
 .node {
-  cursor: default;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 用节点自带的光圈代替浏览器默认焦点框，避免双层描边 */
+.node:focus,
+.node:focus-visible {
+  outline: none;
+  border-radius: 0;
 }
 
 .nodeRect {
-  fill: #fff;
-  stroke: var(--line-strong);
-  stroke-width: 1.2;
-  transition: fill 0.15s ease, stroke 0.15s ease;
+  fill: #ffffff;
+  stroke: #d0cbc0;
+  stroke-width: 1.25;
+  filter: drop-shadow(0 1px 1.5px rgb(31 28 23 / 0.07));
+  transition: fill 0.15s ease, stroke 0.15s ease, stroke-width 0.15s ease;
 }
 
-.nodeActive .nodeRect {
-  fill: var(--accent-soft, #eef0fd);
+.nodeHalo {
+  fill: none;
   stroke: var(--accent, #4f46e5);
-  stroke-width: 1.8;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.nodeActive .nodeHalo {
+  opacity: 0.3;
+}
+
+.node:focus-visible .nodeHalo {
+  opacity: 0.5;
+}
+
+/* 接口：强调色浅底，和具体类拉开层次 */
+.nodeInterface .nodeRect {
+  fill: var(--accent-soft, #eef0fd);
+  stroke: color-mix(in srgb, var(--accent, #4f46e5) 40%, #ffffff);
+}
+
+.nodeInterface .nodeLabel {
+  fill: var(--accent, #1f1c17);
+}
+
+.nodeInterface .nodeStereotype {
+  fill: color-mix(in srgb, var(--accent, #4f46e5) 65%, var(--ink-3));
+}
+
+/* 抽象类：白底 + 强调色描边 */
+.nodeAbstract .nodeRect {
+  stroke: color-mix(in srgb, var(--accent, #4f46e5) 52%, #ffffff);
+}
+
+.nodeAbstract .nodeStereotype {
+  fill: color-mix(in srgb, var(--accent, #4f46e5) 65%, var(--ink-3));
+}
+
+/* 当前激活的节点（放在类型样式之后，优先级相同则后者生效） */
+.nodeActive .nodeRect {
+  fill: color-mix(in srgb, var(--accent, #4f46e5) 12%, #ffffff);
+  stroke: var(--accent, #4f46e5);
+  stroke-width: 2;
 }
 
 .nodeLabel {
@@ -47,20 +129,123 @@
   font-style: italic;
 }
 
+/* ---- 连线 ---- */
 .edge {
-  stroke: #a8a29e;
-  stroke-width: 1.3;
+  stroke: #aaa49a;
+  stroke-width: 1.4;
   fill: none;
 }
 
 .edgeDashed {
+  stroke: color-mix(in srgb, var(--accent, #4f46e5) 50%, #aaa49a);
   stroke-dasharray: 5 4;
+}
+
+.arrow {
+  fill: #aaa49a;
+}
+
+.arrowDash {
+  fill: color-mix(in srgb, var(--accent, #4f46e5) 50%, #aaa49a);
 }
 
 .edgeLabel {
   font-size: 11px;
-  fill: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  fill: var(--ink-2);
   paint-order: stroke;
-  stroke: var(--paper);
+  stroke: #fbfaf8;
   stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* ---- 职责气泡（popover） ---- */
+.popover {
+  --pop-line: color-mix(in srgb, var(--accent, #4f46e5) 24%, var(--line, #e5e2db));
+  position: absolute;
+  z-index: 6;
+  width: max-content;
+  max-width: min(280px, calc(100% - 12px));
+  padding: 10px 13px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--pop-line);
+  background: #ffffff;
+  box-shadow:
+    0 14px 32px -12px rgb(31 28 23 / 0.3),
+    0 2px 8px rgb(31 28 23 / 0.06);
+  pointer-events: none;
+  animation: pop-in 0.14s ease-out;
+}
+
+.popover::after {
+  content: '';
+  position: absolute;
+  left: var(--caret, 50%);
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.popAbove::after {
+  bottom: -6px;
+  border-right: 1px solid var(--pop-line);
+  border-bottom: 1px solid var(--pop-line);
+}
+
+.popBelow::after {
+  top: -6px;
+  border-left: 1px solid var(--pop-line);
+  border-top: 1px solid var(--pop-line);
+}
+
+/* 第一次测量尺寸时先藏起来，避免在左上角闪一下 */
+.popMeasuring {
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+.popHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.popTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.popStereo {
+  font-size: 10.5px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--accent, var(--ink-2));
+  background: var(--accent-soft, #eef0fd);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.popBody {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
